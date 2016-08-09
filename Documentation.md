@@ -20,7 +20,7 @@ An alternative way to search for mutations in your gene of interest is to BLAST 
 
 INSERT FIGURE 2 HERE
 
-## Interpreting the output file
+## 3. Interpreting the output file
 The HTML file output will have 25 columns and one row for each mutation found in your gene(s) of interest. A description of the columns is in table 1.  
 
 Column Number | Column name | Description  
@@ -53,19 +53,19 @@ Column Number | Column name | Description
 
 * Note: The diagnostic allelic primers do not contain probe sequences for fluorescent dyes (FAM and HEX/VIC) used in a typical KASP assay. These must be added to the 5’ end of the primers. Add the FAM probe sequence (GAAGGTGACCAAGTTCATGCT) to the 5’ end of the WT primer and VIC/HEX probe (GAAGGTCGGAGTCAACGGATT) to the 5’ end of the Alt primer.
 
-###Exporting results: 
+####Exporting results: 
 The HTML output can also be exported as an Excel compatible “`.csv`” file by clicking on the “`Export`” button (Fig 3a). This allows users to download the results for a given scaffold, gene or mutant line and perform additional analysis and filtering steps in a local environment. 
 
-###Filtering: 
+####Filtering: 
 The results can be filtered for specific terms or names by using the search box in the HTML output (Fig 3b). For example the search term “`stop`” will filter the results to show only those mutations which have a “`stop_gained`” consequence. To remove the filtering, press the “x” at the end of the Search box.
 
-###Sorting: 
+####Sorting: 
 The results for a given column can be sorted by clicking directly on the column header (Fig 3c). For example to display the mutations based on their zygocity then the “`Het/Hom`” header can be clicked, or the “`cDNA pos`” header can be clicked to sort the mutations based on their position within the target gene cDNA.  
 
-###Displaying columns: 
+####Displaying columns: 
 The specific column to be displayed can be modified by pressing the “`show/hide columns`” icon (Fig 3d) and selecting or deselecting the desired columns. 
 
-##Categories of mutations:
+###Categories of mutations:
 We defined five categories of mutations to be displayed on the [www.wheat-tilling.com](www.wheat-tilling.com) website. The first three relate to the minimum number of reads including a mutation that were required by the MAPS pipeline to consider a mutation real. The minimum coverage (_MC_) to call a mutation was established independently for homozygous (_Hom_) and heterozygous (_Het_) mutants using the _HomMC_ and _HetMC_ parameters (See Krasileva et al; Materials and Methods section 3.2.1). We selected as the optimal threshold a minimum coverage of five mutant reads for heterozygous (_HetMC5_) and three for homozygous mutations (_HomMC3_). Additional mutations were also identified at lower coverages _HetMC4/HomMC3_ and _HetMC3/HomMC2_ but at the expense of potential errors. It is safer to use mutations identified at higher stringencies (_HetMC5/HomMC3_), but if a desired mutation is identified in the lower categories, it still has a good probability of being real. For a detailed discussion on the use of these categories please see Krasileva et al Main text, Supplemental Online Text section 2.3 and tables S6-S7.
 
 1. _HetMC5/HomMC3_: Highest stringency level. We estimated the potential error in this category to be below 1% using a series of parameters. Mutations in this category are >99% EMS-type and the % EMS error was calculated at 0.2%.
@@ -79,6 +79,53 @@ Two additional categories were used to classify mutations.
 
 The [www.wheat-tilling.com](www.wheat-tilling.com) output displays by default _HetMC5/HomMC3_, MM and RH mutations. If users cannot find an adequate mutation within these categories they can click the “`Show lower quality mutations`” to display mutations classified as _HetMC4/HomMC3_ and _HetMC3/HomMC2_ (Fig 3e). 
 
+INSERT FIGURE 3 HERE
 
+## 4. Considerations when selecting a mutant line
 
+When selecting a mutant line, several criteria should be taken into consideration. There will be many lines with point mutations in the gene of interest; therefore, it may not be immediately obvious which line is the best to take forward. Every case will be slightly different and depend on the aim of the study but here we will describe some common usages. We recently published a review which might serve as a useful reference for general info on wheat, available wheat genomic resources available and issues surrounding polyploidy in wheat [Borrill et al 2015] (http://onlinelibrary.wiley.com/doi/10.1111/nph.13533/full). 
+
+###Type of mutation
+The "`Consequence`" column in the results table will describe the type of mutation predicted based on gene model. As these consequence are predicted based on the IWGSC gene model it is important to assess the annotation of the gene to ensure that this is consistent with the user’s gene model. If the IWGSC gene model is consistent with the user’s gene model, then the predictions will be fine. If the gene model is incomplete or is missing (for example in the case of UCW_Kronos_U and TGAC_Cadenza_U scaffolds, then a manual annotation will be required (see below). 
+
+In many cases, the most desirable consequence will be “`stop_gained`” (premature termination codon), which will most likely result in a loss of function of the gene of interest. It is important to determine where in the protein the stop codon occurs as this might have implications in the phenotype.
+
+If there are no “`stop_gained`” mutations available in the database, then a “`splice_donor_variant`” or “`splice_acceptor_variant`” would be of interest. These are mutations in the GT or AG splice sites that are at the start and end of introns, respectively. A mutation that results in loss of one of these sites often leads to incorrect splicing resulting in a non-functional protein. As before, it is important to understand the context of the mutation and identify downstream GT or AG sequences that could potentially be used as alternative splice sites.
+
+It is normally advisable to select truncation (“`stop_gained`” or “`splice_acceptor/donor_variants`”) mutants where possible. If there are none available then missense mutations can be pursued. These are coding sequence mutations that result in a change of amino acid. The effect of these mutations on the protein was predicted using the Sorting Intolerant From Tolerant (SIFT) algorithm which scores the probability that a particular amino acid substitution will be tolerated in the protein. It can be interpreted in the same way as a p-value where a lower SIFT score implies a low probability that the substitution will be tolerated and hence it is classifies as deleterious (e.g. a SIFT score <0.05 implies that the mutation is very likely to affect protein function). More information on how the SIFT algorithm works can be found at [http://sift.jcvi.org](http://sift.jcvi.org). Alternatively, highly conserved residues within specific protein domains could be assessed for missense mutations.
+
+It is important to invest time in defining the best mutations to be used in the crossing scheme. As described in [Borrill et al 2015](http://onlinelibrary.wiley.com/doi/10.1111/nph.13533/full): 
+> “This is especially relevant in situations of functional redundancy between homoeologues, where it is necessary to cross individual mutants to generate double or triple knockouts to observe a phenotype. The use of truncations in all homoeologues will generate a complete null across genomes, thus allowing for correct interpretation of the resulting phenotype. However, the use of missense mutations is risky if one of the mutations does not effectively abolish gene function, thereby limiting the phenotypic effect in the double/triple mutant.” 
+
+###Zygosity
+Mutations may be in either a homozygous or heterozygous state. Homozygous mutations have the advantage that they will be present in all seeds and so fewer seeds will need to be screened to confirm mutations. In addition phenotypes can be evaluated immediately in the plants since they should all be homozygous for the desired mutation (if the phenotype is expressed in a single mutant). 
+
+Heterozygous mutations require some additional work but have distinct advantages. The sequence information for a particular mutant comes from a single M2 plant and the seeds which are shipped to users are either M4 or M5 seed (two or three additional self-pollinated generations). Heterozygous mutations will most likely still be segregating in the M4 or M5 seed so a larger number of seeds will need to be screened to identify homozygous mutations. Despite this apparent drawback, the opportunity to identify both homozygous mutant and wild type plants provides a proper experimental control in case the user wants to assess phenotypes in this first generation. It is important to consider that some of the mutations that were heterozygous in the M2 may have been fixed in the M4 or M5 seed, whereas other mutations may have been lost through genetic drift. 
+
+In all cases it is advisable that users confirm the mutations with the designed KASP assays or alternative methods (for example Sanger sequencing) to ensure the presence of the mutation in the plants that will be phenotyped or used for crossing. 
+
+###Population
+We have developed two populations which we use for complementary purposes. As outlined in [Uauy et al 2009](http://bmcplantbiol.biomedcentral.com/articles/10.1186/1471-2229-9-115):  
+>“We use the tetraploid TILLING population to generate mutants for basic research projects because it is easier and faster to generate complete null mutants. A single generation of crosses between A and B genome mutations, followed by selection of homozygous double mutants in the F2 populations is sufficient to generate null mutants. However, when a targeted mutant has important breeding applications we screen the hexaploid TILLING population for mutations, because hexaploid wheat represents most of the wheat grown around the world (~95%).” 
+
+###Category
+As stated above, the [www.wheat-tilling.com](www.wheat-tilling.com) output displays by default _HetMC5/HomMC3_, MM and RH mutations. If users cannot find an adequate mutation within these categories they can click the “`Display additional lower confidence mutations`” to display mutations classified as _HetMC4/HomMC3_ and _HetMC3/HomMC2_. As in any category, users are advised to order primers and confirm the mutation in the seeds received.  
+
+###Primer availability
+If several mutant lines have a suitable mutation, one factor to consider is the availability of chromosome_specific KASP genotyping primers (column 20). However, the absence of genotyping primers should not stop you from selecting a mutation if it is otherwise fit for purpose as primers for KASP and alternative genotyping methods can be designed manually. 
+
+## 5. Ordering seeds
+Seeds can be ordered directly through the UK Germplasm Resource Unit (GRU) website called [SeedStor](https://www.seedstor.ac.uk/shopping-cart-tilling.php) which has a link at the bottom of the HTML output (Fig 3f) and the bottom of the home page (Fig 1). This link will direct you to a shopping cart for the Kronos and Cadenza TILLING populations. Mutations were identified in DNA from a single M2 plant whose M3 seeds were pooled and bulked for distribution. Therefore the seeds which are distributed correspond to M4 or M5 seed (depending on seed availability). 
+
+To order seeds you need to enter the mutant line number(s) (for example Kronos1234 or Cadenza0250) into the ordering form. Seeds from both populations can be placed within one order. You can also request seeds from the wild type Kronos or Cadenza parents. The form is sent to the GRU who will process the order, which is kept confidential at all times. The developers of the populations do not have access to the orders being produced.
+
+Request for seeds operate on a cost recovery basis for parties interested in research purposes only (£15 per line + £10 flat handling fee per shipment). This MTA allows the use of the mutants for research purposes only. This includes crossing between mutants and Cadenza and Kronos wild type plants. In cases were potential industrial application are envisaged and crosses are performed to cultivars/breeding lines different to Cadenza and Kronos, there is an MTA which confers “freedom to operate” for the mutant lines. This MTA is £200 per line (+£10 handling fee per shipment) and provides a non-exclusive right to use the mutant line and derivatives for commercial purposes. Details are described in the corresponding MTAs available in the [SeedStor](https://www.seedstor.ac.uk/shopping-cart-tilling.php) website.
+
+##6. What to do next
+###Germinating and growing plants: 
+Please visit the [www.wheat-training.com](www.wheat-training.com) website which has detailed explanation relating how to germinate and the [basics of growing wheat](http://www.wheat-training.com/introduction-to-wheat-growth/) under glasshouse conditions .  
+
+###Designing crossing schemes:
+Many of the mutations will need to be back-crossed to reduce the mutation load or inter-crossed to produce double and triple mutants for the corresponding homoeologues. We describe different crossing schemes and approaches in the [www.wheat-training.com](www.wheat-training.com) website. 
+ 
 
