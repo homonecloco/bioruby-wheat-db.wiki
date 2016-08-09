@@ -68,13 +68,12 @@ The specific column to be displayed can be modified by pressing the “`show/hid
 ###Categories of mutations:
 We defined five categories of mutations to be displayed on the [www.wheat-tilling.com](www.wheat-tilling.com) website. The first three relate to the minimum number of reads including a mutation that were required by the MAPS pipeline to consider a mutation real. The minimum coverage (_MC_) to call a mutation was established independently for homozygous (_Hom_) and heterozygous (_Het_) mutants using the _HomMC_ and _HetMC_ parameters (See Krasileva et al; Materials and Methods section 3.2.1). We selected as the optimal threshold a minimum coverage of five mutant reads for heterozygous (_HetMC5_) and three for homozygous mutations (_HomMC3_). Additional mutations were also identified at lower coverages _HetMC4/HomMC3_ and _HetMC3/HomMC2_ but at the expense of potential errors. It is safer to use mutations identified at higher stringencies (_HetMC5/HomMC3_), but if a desired mutation is identified in the lower categories, it still has a good probability of being real. For a detailed discussion on the use of these categories please see Krasileva et al Main text, Supplemental Online Text section 2.3 and tables S6-S7.
 
-1. _HetMC5/HomMC3_: Highest stringency level. We estimated the potential error in this category to be below 1% using a series of parameters. Mutations in this category are >99% EMS-type and the % EMS error was calculated at 0.2%.
-1. _HetMC4/HomMC3_: Includes an additional ~350,000 Kronos and ~630,000 Cadenza mutants detected at heterozygous coverage of four. Mutations in this category are ~86% EMS-type in both populations and the % EMS error was calculated at <3%.
-1. _HetMC3/HomMC2_: This includes an additional ~600,000 Kronos and ~1,050,000 Cadenza mutants detected at heterozygous coverage of three and homozygous coverage of two. Mutations in this category are >56% EMS and the %EMS error was calculated at 10%.
-
-Two additional categories were used to classify mutations.  
-
-4. _Multi-Map (MM)_: This category was used to designate regions which have high sequence similarity across multiple scaffolds and hence reads from regions mapped to multiple scaffolds. These regions corresponds to recently duplicated genes, homoeologues with unusually high sequence similarity or artificially duplicated scaffolds generated during the assembly of the IWGSC reference sequence (see Krasileva et al Materials and Methods Section 3.3). Information of the additional putative scaffolds to which the mutation could be mapped are presented in the last column of the table output (column 25).
+1. _HetMC5/HomMC3_: Highest stringency level. We estimated the potential error in this category to be below 1% using a series of parameters. Mutations in this category are >99% EMS-type and the % EMS error was calculated at 0.2%.  
+1. _HetMC4/HomMC3_: Includes an additional ~350,000 Kronos and ~630,000 Cadenza mutants detected at heterozygous coverage of four. Mutations in this category are ~86% EMS-type in both populations and the % EMS error was calculated at <3%.  
+1. _HetMC3/HomMC2_: This includes an additional ~600,000 Kronos and ~1,050,000 Cadenza mutants detected at heterozygous coverage of three and homozygous coverage of two. Mutations in this category are >56% EMS and the %EMS error was calculated at 10%.  
+ 
+ Two additional categories were used to classify mutations.  
+4. _Multi-Map (MM)_: This category was used to designate regions which have high sequence similarity across multiple scaffolds and hence reads from regions mapped to multiple scaffolds. These regions corresponds to recently duplicated genes, homoeologues with unusually high sequence similarity or artificially duplicated scaffolds generated during the assembly of the IWGSC reference sequence (see Krasileva et al Materials and Methods Section 3.3). Information of the additional putative scaffolds to which the mutation could be mapped are presented in the last column of the table output (column 25).  
 5. _Residual Heterogeneity (RH)_: This category corresponds to SNPs which were present in multiple individuals and are most likely the result of residual heterogeneity in the initial seed stocks used for the EMS mutagenesis (see Krasileva et al Materials and Methods Section 3.4).
 
 The [www.wheat-tilling.com](www.wheat-tilling.com) output displays by default _HetMC5/HomMC3_, MM and RH mutations. If users cannot find an adequate mutation within these categories they can click the “`Show lower quality mutations`” to display mutations classified as _HetMC4/HomMC3_ and _HetMC3/HomMC2_ (Fig 3e). 
@@ -139,15 +138,22 @@ CODDLE and PARSESNP are two programs which can be used to predict the consequenc
 1. Use the scaffold name as the search query on [www.wheat-tilling.com](www.wheat-tilling.com) to download the excel file with all the mutations in this scaffold.
 1. Use this to create a variants text file: this should consist of two columns. The first column should contain all the mutation positions following the format REF base, scaffold position, MUT base. The second column should contain the name of the mutant line containing this mutation. See Fig 4 for an example. This should be saved as a '`.txt`' file.
  1. Hint: to generate the information for column 1 you can concatenate the '`ref`', '`pos`' and '`mt`' columns from the exported `csv` file. Paste the formula “`=concatenate(H2,E2,I2)`” into the excel output to produce this format for the first mutation in row 2.
+
+ INSERT FIGURE 4 HERE
+
 1. Download the genomic sequence of the whole IWGSC CSS scaffold by clicking on the name of the scaffold in the HTML output table 
-1. Make a coding sequence for your gene using fragments of the genomic sequence. It is very important that there are no SNPs between the genomic sequence and coding sequence.
+1. Make a coding sequence for your gene using fragments of the genomic sequence. **It is very important that there are no SNPs between the genomic sequence and coding sequence.**
 1. Go to the [CODDLE website](http://blocks.fhcrc.org/~proweb/input/)
 1. Copy and paste your genomic sequence into the ‘`Submit genomic sequence`’ box (Fig 5a)
 1. Copy and paste your CDS into the ‘`Submit cDNA sequence`’ box (Fig 5b)
 1. Click ‘`Begin Processing`’ (Fig 5c)
 1. You will first be taken to a page with predicted conserved blocks in your protein, click the ‘`Proceed with PARSESNP`’ button
+
+INSERT FIGURE 5 HERE
+
 1. On the PARSESNP page upload your variants text file (point 3 above; Fig 6a), set the ‘`No. of variants to enter by hand`’ (Fig 6b) to 0 and click ‘`PARSE-SNPs in Your Gene`’ (Fig 6c)
 1. On the next page (your variants file displayed in a table on the webpage) click ‘`submit`’.
 1. The result will be a table with information including the predicted effect of all the mutations in your variants file on your gene of interest.
 1. From here you can proceed with selecting your mutant line as normal and then ordering seeds through [SeedStor](https://www.seedstor.ac.uk/shopping-cart-tilling.php). 
 
+INSERT FIGURE 6 HERE
