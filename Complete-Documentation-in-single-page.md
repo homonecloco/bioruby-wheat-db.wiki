@@ -8,7 +8,7 @@
 1. You may also search for all mutations present in a specific mutant line by entering the Kronos or Cadenza mutant line name.
 1. There is also an option to upload a “`.csv`” file containing a list of your terms of choice (Fig 1d). 
 
-INSERT FIGURE 1 HERE
+![Figure 1](Figures/Fig1.jpg)
 
 ## 2. Using BLAST to identify mutations
 
@@ -18,7 +18,7 @@ An alternative way to search for mutations in your gene of interest is to BLAST 
 1. Table with the BLAST output (Fig 2b). Each row will be a scaffold that shows similarity to the Query input sequence. The scaffolds will either be an IWGSC CSS scaffold (e.g. IWGSC_CSS_5AL_scaff_2810281) or de novo assembled scaffolds with the “UCW_Kronos_U” or “TGAC_Cadenza_U” prefix. These ‘U’ scaffolds consist of de novo assembled reads from the exome capture and sequencing that did not align to any of the IWGSC CSS scaffolds (See Krasileva et al; Supplementary online text section 2.1). Clicking on the scaffold name (Fig 2c) will link to the HSP alignment below (Fig 2d). Beside the scaffold name is a link called “Mutations” which will hyperlink to the HTML output for the EMS mutations in the subject sequence (Fig 2e). This table is the same table that would have been obtained by searching the database using that scaffold name as described above. The E value and length of the Subject sequence are also part of the output.
 1. The High-scoring Segment Pair (HSP) alignment of the Query and Subject sequences. Here the “View Mutations” button will also open up the HTML output for the EMS mutations (Fig 2f).
 
-INSERT FIGURE 2 HERE
+![Figure 2](Figures/Fig2.jpg)
 
 ## 3. Interpreting the output file
 The HTML file output will have 25 columns and one row for each mutation found in your gene(s) of interest. A description of the columns is in table 1.  
@@ -78,7 +78,7 @@ We defined five categories of mutations to be displayed on the [www.wheat-tillin
 
 The [www.wheat-tilling.com](www.wheat-tilling.com) output displays by default _HetMC5/HomMC3_, MM and RH mutations. If users cannot find an adequate mutation within these categories they can click the “`Show lower quality mutations`” to display mutations classified as _HetMC4/HomMC3_ and _HetMC3/HomMC2_ (Fig 3e). 
 
-INSERT FIGURE 3 HERE
+![Figure 3](Figures/Fig3.jpg)
 
 ## 4. Considerations when selecting a mutant line
 
@@ -139,7 +139,7 @@ CODDLE and PARSESNP are two programs which can be used to predict the consequenc
 1. Use this to create a variants text file: this should consist of two columns. The first column should contain all the mutation positions following the format REF base, scaffold position, MUT base. The second column should contain the name of the mutant line containing this mutation. See Fig 4 for an example. This should be saved as a '`.txt`' file.
  1. Hint: to generate the information for column 1 you can concatenate the '`ref`', '`pos`' and '`mt`' columns from the exported `csv` file. Paste the formula “`=concatenate(H2,E2,I2)`” into the excel output to produce this format for the first mutation in row 2.
 
- INSERT FIGURE 4 HERE
+![Figure 4](Figures/Fig4.gif)
 
 1. Download the genomic sequence of the whole IWGSC CSS scaffold by clicking on the name of the scaffold in the HTML output table 
 1. Make a coding sequence for your gene using fragments of the genomic sequence. **It is very important that there are no SNPs between the genomic sequence and coding sequence.**
@@ -149,11 +149,11 @@ CODDLE and PARSESNP are two programs which can be used to predict the consequenc
 1. Click ‘`Begin Processing`’ (Fig 5c)
 1. You will first be taken to a page with predicted conserved blocks in your protein, click the ‘`Proceed with PARSESNP`’ button
 
-INSERT FIGURE 5 HERE
+![Figure 5](Figures/Fig5.jpg)
 
 1. On the PARSESNP page upload your variants text file (point 3 above; Fig 6a), set the ‘`No. of variants to enter by hand`’ (Fig 6b) to 0 and click ‘`PARSE-SNPs in Your Gene`’ (Fig 6c)
 1. On the next page (your variants file displayed in a table on the webpage) click ‘`submit`’.
 1. The result will be a table with information including the predicted effect of all the mutations in your variants file on your gene of interest.
 1. From here you can proceed with selecting your mutant line as normal and then ordering seeds through [SeedStor](https://www.seedstor.ac.uk/shopping-cart-tilling.php). 
 
-INSERT FIGURE 6 HERE
+![Figure 6](Figures/Fig6.jpg)
